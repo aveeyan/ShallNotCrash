@@ -1,0 +1,21 @@
+services:
+  shallnotcrash:
+    build: .
+    image: shallnotcrash:latest
+    restart: unless-stopped
+    # Host networking lets the container reach FlightGear's telnet port on
+    # localhost and exposes the HUD on the host's port 5000.
+    network_mode: host
+    environment:
+      APP_HOST: 0.0.0.0
+      APP_PORT: "5000"
+      FG_TELNET_HOST: ${FG_TELNET_HOST:-127.0.0.1}
+      FG_TELNET_PORT: ${FG_TELNET_PORT:-5500}
+      FG_ROOT: /usr/share/games/flightgear
+      FGFS_BIN: ${FGFS_BIN:-/usr/games/fgfs}
+    volumes:
+      # FlightGear is not installed in the image; mount the host installation.
+      # :z relabels shared content for SELinux hosts (Podman).
+      - ${FLIGHTGEAR_DIR:-/usr/share/games/flightgear}:/usr/share/games/flightgear:ro,z
+      # Optional: mount the host binary so POST /launch_fg can start it.
+      # - ${FGFS_HOST_DIR:-/usr/games}:/usr/games:ro,z

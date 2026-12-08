@@ -23,9 +23,18 @@ from shallnotcrash.emergency.analyzers.pattern_recognizer import PatternRecogniz
 
 MODEL_PATH = os.path.join(PROJECT_ROOT, "models", "c172p_emergency_model_improved.joblib")
 
-def find_fgfs_executable() -> str:
-    for path in ['/usr/games/fgfs', '/usr/bin/fgfs', 'fgfs']:
-        if shutil.which(path): return path
+def find_fgfs_executable() -> str | None:
+    # FGFS_BIN lets the container use a FlightGear binary mounted from the host.
+    candidates = [
+        os.environ.get('FGFS_BIN'),
+        '/usr/games/fgfs',
+        '/usr/bin/fgfs',
+        '/opt/flightgear/bin/fgfs',
+        'fgfs',
+    ]
+    for path in candidates:
+        if path and (found := shutil.which(path)):
+            return found
     return None
 
 def try_connect_fg(state: dict):

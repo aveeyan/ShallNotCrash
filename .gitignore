@@ -1,2 +1,40 @@
-*/__pycache__
-snc/
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Runtime data, caches and generated artefacts
+cache/
+data/
+models/*.joblib
+*.sqlite
+*.sqlite3
+*.pbf
+*.osm
+*.tif
+*.tiff
+*.tar.gz
+graphify-out/
+confusion_matrix.png
+interactive_mission_map.html
+shallnotcrash/path_planner/mission_map.html
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

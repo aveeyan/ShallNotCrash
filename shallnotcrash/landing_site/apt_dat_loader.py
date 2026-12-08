@@ -124,10 +124,14 @@ class AptDatLoader:
         return -90.0 <= lat <= 90.0 and -180.0 <= lon <= 180.0
     
     def _find_apt_dat(self) -> Optional[str]:
-        system = platform.system()
         paths = []
+        fg_root = os.environ.get("FG_ROOT")
+        if fg_root:
+            paths.append(os.path.join(fg_root, "Airports", "apt.dat.gz"))
+
+        system = platform.system()
         if system == "Linux":
-            paths = ["/usr/share/games/flightgear/Airports/apt.dat.gz", "/usr/share/flightgear/Airports/apt.dat.gz", os.path.expanduser("~/.fgfs/Airports/apt.dat.gz")]
+            paths += ["/usr/share/games/flightgear/Airports/apt.dat.gz", "/usr/share/flightgear/Airports/apt.dat.gz", "/opt/flightgear/share/flightgear/Airports/apt.dat.gz", os.path.expanduser("~/.fgfs/Airports/apt.dat.gz")]
         elif system == "Windows":
             paths = [os.path.join(os.environ.get("ProgramFiles", "C:\\Program Files"), "FlightGear", "data", "Airports", "apt.dat.gz")]
         elif system == "Darwin":
